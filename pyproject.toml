@@ -1,0 +1,26 @@
+[project]
+name = "colab-nvim"
+version = "0.1.0"
+description = "Bridge between Neovim/molten-nvim and Google Colab runtimes"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+dependencies = [
+    "aiohttp>=3.9",
+    "google-colab-cli>=0.5.9,<0.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "pytest-asyncio>=1",
+]
+
+[project.scripts]
+colab-nvim = "colab_nvim.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/colab_nvim"]
